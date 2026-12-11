@@ -1,0 +1,68 @@
+/* History */
+.hist-total{font:800 2rem/1.1 var(--font-head);display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+.hist-total small{font:500 .8125rem var(--font-body);color:var(--text-3);letter-spacing:0}
+.day-nav{display:flex;align-items:flex-start;gap:var(--s-2)}
+.filter-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)}
+.wrap{flex-wrap:wrap}
+
+/* Heatmap */
+.heat-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;animation:fadeIn var(--t-med) both}
+.heat-wd{text-align:center;font-size:.6875rem;font-weight:600;color:var(--text-3);padding-bottom:var(--s-1)}
+[data-l="1"]{--hc:20%}
+[data-l="2"]{--hc:40%}
+[data-l="3"]{--hc:62%}
+[data-l="4"]{--hc:100%}
+.heat-cell,.heat-sw{background:color-mix(in srgb,var(--accent) var(--hc,0%),var(--surface-2))}
+.heat-cell{aspect-ratio:1;border:0;border-radius:var(--r-sm);color:var(--text-2);font-size:.8125rem;font-weight:600;cursor:pointer;
+  display:grid;place-items:center;transition:transform var(--t-fast) var(--ease-out)}
+.heat-cell[data-l="1"],.heat-cell[data-l="2"],.heat-cell[data-l="3"]{color:var(--text)}
+.heat-cell[data-l="4"]{color:var(--on-accent)}
+.heat-cell:active{transform:scale(.92)}
+.heat-cell.is-today{box-shadow:inset 0 0 0 2px var(--accent)}
+.heat-cell.is-sel{outline:2px solid var(--text);outline-offset:2px}
+.heat-cell[disabled]{opacity:.3;pointer-events:none}
+.heat-legend{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--text-3)}
+.heat-sw{width:14px;height:14px;border-radius:4px;display:block}
+
+/* Charts */
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart-axis{stroke:var(--border-strong);stroke-width:1}
+.chart-goal{fill:none;stroke:var(--text-3);stroke-width:1;stroke-dasharray:3 3;opacity:.8}
+.chart-bar{fill:var(--accent);opacity:.42;transform-box:fill-box;transform-origin:bottom;animation:growY var(--t-slow) var(--ease-out) both}
+.chart-bar.is-hit{opacity:1}
+.chart-col{outline:none;cursor:pointer}
+.chart-col.is-sel .chart-bar{opacity:1;stroke:var(--text);stroke-width:1.2}
+.chart-col:focus-visible .chart-hit{stroke:var(--accent);stroke-width:1.5}
+.chart-hit{fill:transparent}
+.chart-lbl{fill:var(--text-3);font-size:9px;font-weight:600}
+.chart-cap{min-height:1.4em}
+
+/* Stat cards */
+.stat-val.sm{font-size:1.5rem}
+.stat-val.is-up{color:var(--success)}
+.stat-val.is-down{color:var(--danger)}
+.span-2{grid-column:1/-1}
+.dist-row{display:grid;grid-template-columns:116px 1fr auto;align-items:center;gap:var(--s-3)}
+.dist-lbl{display:flex;align-items:center;gap:var(--s-2);font-size:.875rem;font-weight:500;min-width:0}
+.dist-lbl svg{flex:none;color:var(--accent)}
+.dist-val{min-width:44px;text-align:right}
+
+/* Awards */
+.level-big{font-size:2.25rem;font-weight:800;line-height:1.1}
+.chal{display:flex;flex-direction:column;gap:var(--s-3)}
+.chal-top{display:flex;align-items:center;gap:var(--s-3)}
+.chal.is-done .note-ico{background:var(--success-soft);color:var(--success)}
+.badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-3)}
+.badge{display:flex;flex-direction:column;align-items:center;gap:6px;padding:var(--s-4) var(--s-2);border:1px solid var(--border);
+  border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--sh-1);cursor:pointer;text-align:center;color:var(--text);
+  transition:transform var(--t-fast) var(--ease-out)}
+.badge:active{transform:scale(.96)}
+.badge-ico{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent)}
+.badge-big{width:84px;height:84px}
+.badge.is-locked .badge-ico,.badge-ico.is-locked{background:var(--surface-3);color:var(--text-3)}
+.badge-lock{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:var(--surface);color:var(--text-2);
+  display:grid;place-items:center;border:1px solid var(--border)}
+.badge-name{font-size:.8125rem;font-weight:600;line-height:1.25}
+.badge-sub{font-size:.6875rem;color:var(--text-3)}
+.badge .bar{width:100%;height:4px}

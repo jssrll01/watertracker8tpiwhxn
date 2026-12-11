@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Offline - Water Intake Tracker</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f9fa; --fg:#10252b; --muted:#5d7780; --accent:#0ea5b7; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b1215; --fg:#e6f1f3; --muted:#8aa3ab; } }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px;
+    background:var(--bg); color:var(--fg); font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; text-align:center;
+    user-select:none; -webkit-user-select:none; }
+  main { max-width:320px; }
+  svg { width:64px; height:64px; margin-bottom:24px; }
+  h1 { font-size:22px; margin:0 0 12px; }
+  p { margin:0 0 28px; color:var(--muted); line-height:1.6; font-size:15px; }
+  button { font:inherit; font-weight:600; border:0; border-radius:14px; padding:14px 28px; background:var(--accent); color:#fff; cursor:pointer; }
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M256 102 L334.8 270.2 A87 87 0 1 1 177.2 270.2 Z" fill="#0ea5b7"/></svg>
+  <h1>You are offline</h1>
+  <p>This page is not saved yet. Reconnect and try again. Your logged water is stored safely on this device.</p>
+  <button type="button" onclick="location.reload()">Try again</button>
+</main>
+</body>
+</html>
